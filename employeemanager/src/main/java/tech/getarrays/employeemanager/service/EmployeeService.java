@@ -17,22 +17,34 @@ public class EmployeeService {
     public EmployeeService(EmployeeRepo employeeRepo) {
         this.employeeRepo = employeeRepo;
     }
-    public Employee addEployee (Employee employee) {
+
+    public Employee addEployee(Employee employee) {
         employee.setEmployeeCode(UUID.randomUUID().toString());
         return employeeRepo.save(employee);
     }
+
     public List<Employee> findAllEmployees() {
         return employeeRepo.findAll();
     }
-    public  Employee findEmployeeById(Long id) {
+
+    public Employee findEmployeeById(Long id) {
         return employeeRepo.findEmployeeById(id)
-                .orElseThrow(() -> new userNotFoundException("User by id" +id+"was not found"));
+                .orElseThrow(() -> new userNotFoundException("User by id" + id + "was not found"));
     }
 
 
+    public void deleteEmployee(Long id) {
+        employeeRepo.deleteById(id);
+        ;
+    }
 
-    public  void  deleteEmployee(Long id) {
-        employeeRepo.deleteEmployee(id) ;
+    public List<Employee> getAllEmployees() {
+
+        return List.of();
+    }
+
+    public Employee addEmployee(Employee employee) {
+        return employeeRepo.save(employee);
     }
 
 }

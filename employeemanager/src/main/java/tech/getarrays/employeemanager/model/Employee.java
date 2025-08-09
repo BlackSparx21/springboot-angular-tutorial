@@ -19,7 +19,7 @@ public class Employee implements Serializable {
     @Column(nullable = false, updatable = false)
     private  String employeeCode;
 
-    public emoployee(Long id, String name, String email, String jobTitle, String phone, String imageUrl, String employeeCode) {
+    public void emoployee(Long id, String name, String email, String jobTitle, String phone, String imageUrl, String employeeCode) {
         this.id = id;
         this.name = name;
         this.email = email;
@@ -86,5 +86,8 @@ public class Employee implements Serializable {
     }
 
     public Employee orElseThrow(Object o) {
+        return null;
     }
+
+
 }
